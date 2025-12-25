@@ -91,3 +91,15 @@
 - [x] Build my listings management page
 - [x] Add delete listing functionality
 - [x] Test complete posting flow
+
+## Dark Theme Update (New Request)
+- [x] Browse Lustifieds.com to analyze dark theme colors and styling
+- [x] Update CSS variables in index.css for dark theme
+- [x] Update App.tsx to use dark theme by default
+- [x] Update Home page with dark theme styling
+- [x] Update CityListings page with dark theme
+- [x] Update ListingDetail page with dark theme
+- [x] Update PostListing page with dark theme
+- [x] Update EditListing page with dark theme
+- [x] Update MyListings page with dark theme
+- [x] Test dark theme across all pages
