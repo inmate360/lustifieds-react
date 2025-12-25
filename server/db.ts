@@ -308,9 +308,11 @@ export async function getUserListings(userId: number) {
     .select({
       listing: listings,
       category: categories,
+      city: cities,
     })
     .from(listings)
     .leftJoin(categories, eq(listings.categoryId, categories.id))
+    .leftJoin(cities, eq(listings.cityId, cities.id))
     .where(and(
       eq(listings.userId, userId),
       eq(listings.status, "active")

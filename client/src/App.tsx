@@ -14,6 +14,7 @@ import Messages from "./pages/Messages";
 import Favorites from "./pages/Favorites";
 import Nearby from "./pages/Nearby";
 import PremiumUpgrade from "./pages/PremiumUpgrade";
+import EditListing from "./pages/EditListing";
 
 function Router() {
   return (
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/favorites" component={Favorites} />
       <Route path="/nearby" component={Nearby} />
       <Route path="/premium" component={PremiumUpgrade} />
+      <Route path="/edit-listing/:id" component={EditListing} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

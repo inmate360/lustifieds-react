@@ -201,10 +201,15 @@ export const appRouter = router({
         location: z.string().optional(),
         latitude: z.string().optional(),
         longitude: z.string().optional(),
+        images: z.array(z.string()).optional(),
       }))
       .mutation(async ({ ctx, input }) => {
-        const { id, ...data } = input;
-        await db.updateListing(id, ctx.user.id, data);
+        const { id, images, ...data } = input;
+        const updateData = {
+          ...data,
+          images: images ? JSON.stringify(images) : undefined,
+        };
+        await db.updateListing(id, ctx.user.id, updateData);
         return { success: true };
       }),
     

@@ -81,3 +81,13 @@
 - [ ] Verify mobile responsiveness
 - [ ] Check all payment flows
 - [ ] Deliver to user
+
+## Ad Posting & Editing Flow (New Request)
+- [x] Build post listing form with all fields
+- [x] Implement image upload with preview
+- [x] Add image drag-and-drop functionality
+- [x] Build edit listing form
+- [x] Implement image removal and reordering
+- [x] Build my listings management page
+- [x] Add delete listing functionality
+- [x] Test complete posting flow
