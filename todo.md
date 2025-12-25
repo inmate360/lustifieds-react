@@ -1,0 +1,83 @@
+# Lustifieds - Project TODO
+
+## Database Schema
+- [x] Create cities table for location management
+- [x] Create categories table for listing types
+- [x] Create listings table with location and preferences
+- [x] Create messages table for user communication
+- [x] Create conversations table for message threading
+- [x] Create favorites table for saved listings
+- [x] Create profile_views table for tracking views
+- [x] Create notifications table for push notifications
+- [x] Extend users table with profile fields (age, gender, bio, location, photos, premium status)
+
+## Backend Features
+- [x] User profile management procedures (create, update, get)
+- [x] Listing CRUD procedures (create, read, update, delete)
+- [x] Category management procedures
+- [x] City/location management procedures
+- [x] Search and filter procedures for listings
+- [x] Favorites management procedures (add, remove, list)
+- [x] Messaging procedures (send, receive, list conversations)
+- [x] Nearby users discovery with geolocation
+- [x] Profile view tracking
+- [x] Notification system procedures
+- [x] Featured/premium listing procedures
+- [x] Image upload procedures for profiles and listings
+
+## Stripe Integration
+- [x] Add Stripe feature to project
+- [x] Create subscription plans for premium membership
+- [x] Implement payment procedures for featured listings
+- [x] Implement payment procedures for profile boosts
+- [x] Handle webhook events for payment status
+
+## Frontend UI
+- [x] Design color palette and theme
+- [x] Home/landing page with city selection
+- [x] City listings page with category filters
+- [ ] Search page with advanced filters
+- [x] Listing detail page
+- [ ] Create/edit listing form
+- [ ] User profile page
+- [ ] Edit profile page with photo upload
+- [ ] My listings management page
+- [ ] Favorites page
+- [ ] Nearby users page
+- [x] Navigation header with auth state
+- [x] Responsive mobile design
+
+## Real-time Messaging
+- [ ] Message inbox/conversations list
+- [ ] Real-time chat interface
+- [ ] Message notifications
+- [ ] Unread message counter
+- [ ] Typing indicators (optional)
+
+## Google Maps Integration
+- [ ] Location picker for user profile
+- [ ] Location picker for listing creation
+- [ ] Nearby users map view
+- [ ] Distance-based search radius filtering
+- [ ] City boundary visualization
+
+## Notifications
+- [ ] New message notifications
+- [ ] Profile view notifications
+- [ ] Favorite listing notifications
+- [ ] New nearby user notifications
+- [ ] Premium listing expiration reminders
+
+## Testing
+- [x] Write tests for auth procedures
+- [x] Write tests for listing procedures
+- [x] Write tests for messaging procedures
+- [x] Write tests for payment procedures
+- [x] Write tests for notification procedures
+
+## Final Steps
+- [ ] Create comprehensive checkpoint
+- [ ] Test all features in preview
+- [ ] Verify mobile responsiveness
+- [ ] Check all payment flows
+- [ ] Deliver to user

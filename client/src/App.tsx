@@ -5,12 +5,29 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import CityListings from "./pages/CityListings";
+import ListingDetail from "./pages/ListingDetail";
+import PostListing from "./pages/PostListing";
+import MyListings from "./pages/MyListings";
+import Profile from "./pages/Profile";
+import Messages from "./pages/Messages";
+import Favorites from "./pages/Favorites";
+import Nearby from "./pages/Nearby";
+import PremiumUpgrade from "./pages/PremiumUpgrade";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path="/city/:slug" component={CityListings} />
+      <Route path="/listing/:id" component={ListingDetail} />
+      <Route path="/post-listing" component={PostListing} />
+      <Route path="/my-listings" component={MyListings} />
+      <Route path="/profile" component={Profile} />
+      <Route path="/messages" component={Messages} />
+      <Route path="/favorites" component={Favorites} />
+      <Route path="/nearby" component={Nearby} />
+      <Route path="/premium" component={PremiumUpgrade} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
