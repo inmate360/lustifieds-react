@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { setupSocketIO } from "./socket";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -30,6 +31,12 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  
+  // Initialize Socket.io
+  const io = setupSocketIO(server);
+  
+  // Make io available to the app
+  app.set("io", io);
   
   // Stripe webhook MUST be registered BEFORE express.json() to preserve raw body
   const { handleStripeWebhook } = await import("../stripe-webhook");

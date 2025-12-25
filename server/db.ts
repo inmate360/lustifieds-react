@@ -1,5 +1,6 @@
 import { eq, and, desc, asc, sql, or, like, gte, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
+import { alias } from "drizzle-orm/mysql-core";
 import { 
   InsertUser, 
   users, 
@@ -475,7 +476,7 @@ export async function sendMessage(conversationId: number, senderId: number, reci
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   
-  await db.insert(messages).values({
+  const result = await db.insert(messages).values({
     conversationId,
     senderId,
     recipientId,
@@ -487,6 +488,27 @@ export async function sendMessage(conversationId: number, senderId: number, reci
     .update(conversations)
     .set({ lastMessageAt: new Date() })
     .where(eq(conversations.id, conversationId));
+  
+  // Return the created message
+  const insertId = (result as any).insertId;
+  if (!insertId || isNaN(Number(insertId))) {
+    // Fallback: get the most recent message for this conversation
+    const newMessage = await db
+      .select()
+      .from(messages)
+      .where(eq(messages.conversationId, conversationId))
+      .orderBy(desc(messages.createdAt))
+      .limit(1);
+    return newMessage[0];
+  }
+  
+  const newMessage = await db
+    .select()
+    .from(messages)
+    .where(eq(messages.id, Number(insertId)))
+    .limit(1);
+  
+  return newMessage[0];
 }
 
 export async function getConversationMessages(conversationId: number, limit: number = 50) {
@@ -509,11 +531,23 @@ export async function getUserConversations(userId: number) {
   const db = await getDb();
   if (!db) return [];
   
-  return await db
+  const user1 = alias(users, 'user1');
+  const user2 = alias(users, 'user2');
+  
+  const convs = await db
     .select({
-      conversation: conversations,
+      id: conversations.id,
+      user1Id: conversations.user1Id,
+      user2Id: conversations.user2Id,
+      listingId: conversations.listingId,
+      lastMessageAt: conversations.lastMessageAt,
+      createdAt: conversations.createdAt,
+      user1: user1,
+      user2: user2,
     })
     .from(conversations)
+    .leftJoin(user1, eq(conversations.user1Id, user1.id))
+    .leftJoin(user2, eq(conversations.user2Id, user2.id))
     .where(
       or(
         eq(conversations.user1Id, userId),
@@ -521,6 +555,37 @@ export async function getUserConversations(userId: number) {
       )
     )
     .orderBy(desc(conversations.lastMessageAt));
+  
+  // Get last message and unread count for each conversation
+  const result = await Promise.all(
+    convs.map(async (conv) => {
+      const lastMsg = await db
+        .select({ message: messages.message })
+        .from(messages)
+        .where(eq(messages.conversationId, conv.id))
+        .orderBy(desc(messages.createdAt))
+        .limit(1);
+      
+      const unreadResult = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(messages)
+        .where(
+          and(
+            eq(messages.conversationId, conv.id),
+            eq(messages.recipientId, userId),
+            eq(messages.isRead, 0)
+          )
+        );
+      
+      return {
+        ...conv,
+        lastMessage: lastMsg[0]?.message || null,
+        unreadCount: unreadResult[0]?.count || 0,
+      };
+    })
+  );
+  
+  return result;
 }
 
 export async function getUnreadMessageCount(userId: number) {

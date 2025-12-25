@@ -115,3 +115,18 @@
 - [x] Add profile photo management (remove, reorder)
 - [x] Write tests for profile procedures
 - [x] Test profile pages end-to-end
+
+## Real-Time Messaging System (New Request)
+- [x] Install and configure Socket.io for real-time communication
+- [x] Set up Socket.io server integration with Express
+- [x] Create Socket.io client provider for React
+- [x] Implement real-time message sending events
+- [x] Implement real-time message receiving events
+- [x] Add typing indicators for active conversations
+- [x] Build conversation list with unread counts
+- [x] Build chat interface with message threading
+- [x] Add message timestamps and read receipts
+- [x] Implement conversation search/filter
+- [x] Add online/offline user status indicators
+- [x] Write tests for messaging procedures
+- [x] Test real-time messaging end-to-end

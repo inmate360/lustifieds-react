@@ -308,7 +308,7 @@ export const appRouter = router({
         );
         
         // Send message
-        await db.sendMessage(
+        const messageRecord = await db.sendMessage(
           conversation.id,
           ctx.user.id,
           input.recipientId,
@@ -323,6 +323,22 @@ export const appRouter = router({
           content: `${ctx.user.name || "Someone"} sent you a message`,
           relatedId: conversation.id,
         });
+        
+        // Emit Socket.io event to recipient
+        const io = ctx.req.app?.get("io");
+        if (io) {
+          const { emitToUser } = await import("./_core/socket");
+          emitToUser(io, input.recipientId, "message:new", {
+            conversationId: conversation.id,
+            message: {
+              id: messageRecord.id,
+              senderId: ctx.user.id,
+              senderName: ctx.user.name,
+              content: input.message,
+              createdAt: messageRecord.createdAt,
+            },
+          });
+        }
         
         return { success: true, conversationId: conversation.id };
       }),
