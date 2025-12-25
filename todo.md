@@ -103,3 +103,15 @@
 - [x] Update EditListing page with dark theme
 - [x] Update MyListings page with dark theme
 - [x] Test dark theme across all pages
+
+## User Profile Pages (New Request)
+- [x] Update users table schema with profile photos array
+- [x] Add profile photo upload procedures
+- [x] Build profile view page showing bio, photos, and stats
+- [x] Display user's recent listings on profile
+- [x] Show profile completion percentage
+- [x] Build profile edit page with bio and preferences
+- [x] Add profile photo upload with multiple images
+- [x] Add profile photo management (remove, reorder)
+- [x] Write tests for profile procedures
+- [x] Test profile pages end-to-end
